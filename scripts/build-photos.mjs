@@ -6,8 +6,13 @@
 //   - decodes it (HEIC via heic-convert, others natively)
 //   - auto-rotates from EXIF, resizes to fit MAX px, encodes to WebP
 //   - writes the optimized file into /photos/web (mirrors the source layout)
-// Then it injects the photo list (filenames + dimensions) into countdown.html
-// between the <!-- PHOTOS:START --> / <!-- PHOTOS:END --> markers.
+// The couple photos are then encrypted into /private with a password it asks for
+// (or reads from the PHOTOS_PASSWORD environment variable); see publish-gallery.mjs.
+// Their unencrypted copies in /photos/web are ignored by git: never commit them.
+// To change the password: npm run photos -- --new-password
+//
+// Finally it injects the public photo list (childhood photos + tiny drifting
+// squares) into countdown.html between the PHOTOS:START / PHOTOS:END markers.
 //
 // Re-runs are cheap: an image is reconverted only when its source is newer
 // than the existing output. Drop new photos in, run again, git push.
@@ -15,8 +20,10 @@
 import { readdir, mkdir, stat, readFile, writeFile, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
+import { createInterface } from 'node:readline/promises';
 import sharp from 'sharp';
 import heicConvert from 'heic-convert';
+import { openAlbum, publishGallery } from './publish-gallery.mjs';
 
 const ROOT = process.cwd();
 const SRC_DIR = path.join(ROOT, 'photos');
@@ -89,7 +96,19 @@ function sortKey(name) {
   return m ? `0_${m[1]}${m[2]}${m[3]}_${name}` : `1_${name.toLowerCase()}`;
 }
 
+async function askPassword() {
+  if (process.env.PHOTOS_PASSWORD) return process.env.PHOTOS_PASSWORD;
+  const rl = createInterface({ input: process.stdin, output: process.stdout });
+  const answer = (await rl.question('Password for the private gallery: ')).trim();
+  rl.close();
+  if (!answer) throw new Error('A password is needed to encrypt the gallery.');
+  return answer;
+}
+
 async function main() {
+  // First, so a wrong password stops before any file changes.
+  const album = await openAlbum(ROOT, await askPassword(), { newPassword: process.argv.includes('--new-password') });
+
   await mkdir(OUT_DIR, { recursive: true });
   await mkdir(OUT_PEQ_DIR, { recursive: true });
 
@@ -130,8 +149,11 @@ async function main() {
     }
   }
 
+  // ---- Encrypt the gallery, keep only tiny floaters public ----
+  const floaters = await publishGallery(ROOT, gallery, album);
+
   // ---- Inject the manifest into countdown.html ----
-  const json = JSON.stringify({ hero, kids, gallery });
+  const json = JSON.stringify({ hero, kids, floaters });
   const START = '<!-- PHOTOS:START -->';
   const END = '<!-- PHOTOS:END -->';
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

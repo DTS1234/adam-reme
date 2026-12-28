@@ -2,8 +2,7 @@
 node_modules/
 
 # Raw source photos — large originals (HEIC/JPG), kept on disk only so the
-# photos can be re-optimized. The optimized photos/web/*.webp that the page
-# actually loads ARE committed (webp is not ignored below).
+# photos can be re-optimized.
 *.heic
 *.HEIC
 *.jpg
@@ -12,6 +11,9 @@ node_modules/
 *.JPEG
 *.png
 *.PNG
+
+# Unencrypted gallery photos. Only their encrypted copies in /private are published.
+/photos/web/*.webp
 
 # Windows internet shortcut (Google Photos album link)
 *.url
