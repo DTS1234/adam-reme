@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
 <style>
-  /* The day as one landscape: each moment is a ridge, darker as the sun goes down. */
+  /* The day as one landscape: each place is a ridge, darker as the sun goes down. */
   .day-hero{
     position:relative; overflow:hidden;
     min-height:78svh;
@@ -18,7 +18,7 @@
     padding:8.5rem clamp(1.25rem, 4vw, 3rem) 11rem;
     background:#f6d998;
   }
-  .day-hero-inner, .moment-inner{ position:relative; z-index:2; width:100%; max-width:944px; margin:0 auto; }
+  .day-hero-inner, .place-inner{ position:relative; z-index:2; width:100%; max-width:944px; margin:0 auto; }
   .day-hero h1{ font-size:clamp(2.7rem, 8vw, 5.6rem); font-weight:600; line-height:1; letter-spacing:-.02em; }
   .day-hero p{ margin:1.4rem 0 0; max-width:36ch; font-size:clamp(1.1rem, 2vw, 1.3rem); line-height:1.5; }
   .sun{
@@ -28,30 +28,34 @@
     border-radius:50%;
     background:var(--sea);
   }
-  .moment{
+  .place{
     position:relative; z-index:2;
-    padding:2.6rem clamp(1.25rem, 4vw, 3rem) calc(3rem + 110px);
+    padding:2.6rem clamp(1.25rem, 4vw, 3rem) 5rem;
     background:var(--sky); color:var(--text);
   }
-  .moment:last-of-type{ padding-bottom:5rem; }
-  .moment .ridge{
+  .place .ridge{
     position:absolute; left:0; bottom:calc(100% - 1px);
     width:100%; height:110px; display:block;
     fill:var(--sky);
   }
-  .moment-inner{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:.8rem 3rem; align-items:baseline; }
-  .moment h2{ font-size:clamp(2rem, 5vw, 3.4rem); font-weight:600; line-height:1.05; letter-spacing:-.01em; }
-  .moment p{ margin:0; font-size:1.15rem; line-height:1.55; max-width:40ch; }
-  .moment .when{ font-weight:600; margin-top:.5rem; }
-  .ceremony{ --sky:#e9b06e; --text:var(--ink); }
-  .cocktail{ --sky:#cb845c; --text:var(--ink); }
-  .dinner{ --sky:#8a4633; --text:var(--paper); }
-  .party{ --sky:#472a2b; --text:var(--paper); }
+  .place .far{ bottom:calc(100% + 109px); fill:#cb845c; box-shadow:0 60px 0 #cb845c; }
+  .place .mid{ bottom:calc(100% + 54px); fill:#8a4633; box-shadow:0 55px 0 #8a4633; }
+  .place-inner{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1.6rem 3rem; align-items:start; }
+  .place h2{ font-size:clamp(2.4rem, 6vw, 4.2rem); font-weight:600; line-height:1; letter-spacing:-.02em; }
+  .place .venue{ margin:.7rem 0 0; font-size:1.3rem; font-weight:600; }
+  .events{ display:grid; gap:2rem; }
+  .event h3{ font-size:clamp(1.5rem, 3vw, 2rem); font-weight:600; line-height:1.15; }
+  .event p{ margin:.4rem 0 0; font-size:1.15rem; line-height:1.55; max-width:40ch; }
+  .place .when{ margin:0; font-weight:600; font-size:1.05rem; }
+  .tarbena{ --sky:#e9b06e; --text:var(--ink); padding-bottom:calc(4rem + 220px); }
+  .orba{ --sky:#472a2b; --text:var(--paper); }
   @media (max-width:720px){
     .day-hero{ min-height:72svh; align-items:flex-start; padding-top:9rem; }
-    .moment-inner{ grid-template-columns:minmax(0,1fr); }
-    .moment{ padding-bottom:calc(2.4rem + 70px); }
-    .moment .ridge{ height:70px; }
+    .place-inner{ grid-template-columns:minmax(0,1fr); gap:2.2rem; }
+    .place .ridge{ height:70px; }
+    .place .far{ bottom:calc(100% + 69px); box-shadow:0 40px 0 #cb845c; }
+    .place .mid{ bottom:calc(100% + 34px); box-shadow:0 35px 0 #8a4633; }
+    .tarbena{ padding-bottom:calc(3rem + 140px); }
   }
 </style>
 </head>
@@ -75,74 +79,53 @@
   <div class="day-hero-inner">
     <h1><span lang="pl">Sobota,<br>24 lipca 2027</span><span lang="es">Sábado,<br>24 de julio de 2027</span><span lang="en">Saturday,<br>24 July 2027</span></h1>
     <p>
-      <span lang="pl">Ślub bierzemy w Tarbenie, a wesele robimy w Orbie. To dwa miasteczka w górach, około pół godziny jazdy od siebie.</span>
-      <span lang="es">Nos casamos en Tàrbena y lo celebramos en Orba, dos pueblos de montaña a una media hora en coche.</span>
-      <span lang="en">We’re getting married in Tàrbena and celebrating in Orba, two mountain towns about half an hour apart by car.</span>
+      <span lang="pl">Ślub odbędzie się w Tarbenie, a wesele w Racó del Pastor w Orbie. To dwa miasteczka w górach, około pół godziny jazdy od siebie.</span>
+      <span lang="es">Nos casamos en Tàrbena y lo celebramos en el Racó del Pastor, en Orba. Son dos pueblos de montaña a una media hora en coche.</span>
+      <span lang="en">We’re getting married in Tàrbena and celebrating at Racó del Pastor in Orba. They’re two mountain towns about half an hour apart by car.</span>
     </p>
   </div>
   <div class="sun"></div>
 </header>
 
-<section class="moment ceremony">
+<section class="place tarbena">
   <svg class="ridge" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,120 L0,70 L90,58 L170,78 L290,30 L380,62 L470,40 L600,84 L720,52 L830,74 L960,22 L1050,56 L1130,44 L1200,66 L1200,120 Z"/></svg>
-  <div class="moment-inner">
-    <h2><span lang="pl">Ceremonia</span><span lang="es">Ceremonia</span><span lang="en">Ceremony</span></h2>
-    <div>
-      <p>
-        <span lang="pl">Tarbena to miasteczko Reme i to tam odbędzie się ceremonia.</span>
-        <span lang="es">Tàrbena es el pueblo de Reme y allí será la ceremonia.</span>
-        <span lang="en">Tàrbena is Reme’s home town, and the ceremony will take place there.</span>
-      </p>
-      <!-- PLACEHOLDER: time and exact venue. Example: 17:00, venue name, street, town -->
-      <p class="when"><span lang="pl">Tarbena. Godzina i dokładne miejsce: już wkrótce</span><span lang="es">Tàrbena. Hora y lugar exacto: muy pronto</span><span lang="en">Tàrbena. Time and exact place: coming soon</span></p>
+  <div class="place-inner">
+    <h2><span lang="pl">Tarbena</span><span lang="es">Tàrbena</span><span lang="en">Tàrbena</span></h2>
+    <div class="events">
+      <div class="event">
+        <h3><span lang="pl">Ceremonia ślubna</span><span lang="es">Ceremonia</span><span lang="en">Ceremony</span></h3>
+        <p><span lang="pl">Tarbena to miasteczko Reme i to tam odbędzie się ceremonia.</span><span lang="es">Tàrbena es el pueblo de Reme y allí será la ceremonia.</span><span lang="en">Tàrbena is Reme’s home town, and the ceremony will take place there.</span></p>
+      </div>
+      <!-- PLACEHOLDER: ceremony time and exact venue -->
+      <p class="when"><span lang="pl">Godzina i dokładne miejsce: już wkrótce</span><span lang="es">Hora y lugar exacto: muy pronto</span><span lang="en">Time and exact place: coming soon</span></p>
     </div>
   </div>
 </section>
 
-<section class="moment cocktail">
-  <svg class="ridge" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,120 L0,40 L110,66 L210,36 L330,80 L450,54 L560,72 L690,18 L780,50 L880,38 L1010,82 L1120,60 L1200,76 L1200,120 Z"/></svg>
-  <div class="moment-inner">
-    <h2><span lang="pl">Koktajl</span><span lang="es">Cóctel</span><span lang="en">Cocktail</span></h2>
-    <div>
-      <p>
-        <span lang="pl">Tapas, coś polskiego i coś do picia.</span>
-        <span lang="es">Tapas, algo polaco y algo de beber.</span>
-        <span lang="en">Tapas, something Polish and something to drink.</span>
-      </p>
-      <!-- PLACEHOLDER: time and exact venue. Example: 17:00, venue name, street, town -->
-      <p class="when"><span lang="pl">Orba. Godzina i dokładne miejsce: już wkrótce</span><span lang="es">Orba. Hora y lugar exacto: muy pronto</span><span lang="en">Orba. Time and exact place: coming soon</span></p>
-    </div>
-  </div>
-</section>
-
-<section class="moment dinner">
-  <svg class="ridge" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,120 L0,82 L120,48 L220,70 L360,24 L450,58 L590,44 L700,78 L850,50 L950,68 L1080,28 L1200,54 L1200,120 Z"/></svg>
-  <div class="moment-inner">
-    <h2><span lang="pl">Kolacja</span><span lang="es">Cena</span><span lang="en">Dinner</span></h2>
-    <div>
-      <p>
-        <span lang="pl">Długa, głośna i w co najmniej dwóch językach.</span>
-        <span lang="es">Larga, ruidosa y en dos idiomas como mínimo.</span>
-        <span lang="en">Long, loud and in at least two languages.</span>
-      </p>
-      <!-- PLACEHOLDER: time and exact venue. Example: 17:00, venue name, street, town -->
-      <p class="when"><span lang="pl">Orba. Godzina i dokładne miejsce: już wkrótce</span><span lang="es">Orba. Hora y lugar exacto: muy pronto</span><span lang="en">Orba. Time and exact place: coming soon</span></p>
-    </div>
-  </div>
-</section>
-
-<section class="moment party">
+<section class="place orba">
+  <svg class="ridge far" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,120 L0,40 L110,66 L210,36 L330,80 L450,54 L560,72 L690,18 L780,50 L880,38 L1010,82 L1120,60 L1200,76 L1200,120 Z"/></svg>
+  <svg class="ridge mid" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,120 L0,82 L120,48 L220,70 L360,24 L450,58 L590,44 L700,78 L850,50 L950,68 L1080,28 L1200,54 L1200,120 Z"/></svg>
   <svg class="ridge" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,120 L0,56 L140,80 L260,46 L380,66 L520,30 L640,64 L760,46 L900,84 L1020,40 L1110,62 L1200,34 L1200,120 Z"/></svg>
-  <div class="moment-inner">
-    <h2><span lang="pl">Impreza</span><span lang="es">Fiesta</span><span lang="en">Party</span></h2>
+  <div class="place-inner">
     <div>
-      <p>
-        <span lang="pl">Lokalna i polska muzyka oraz open bar.</span>
-        <span lang="es">Música local y polaca, con barra libre.</span>
-        <span lang="en">Local and Polish music, with an open bar.</span>
-      </p>
-      <!-- PLACEHOLDER: time and exact venue. Example: 17:00, venue name, street, town -->
-      <p class="when"><span lang="pl">Orba. Godzina i dokładne miejsce: już wkrótce</span><span lang="es">Orba. Hora y lugar exacto: muy pronto</span><span lang="en">Orba. Time and exact place: coming soon</span></p>
+      <h2>Orba</h2>
+      <p class="venue">Racó del Pastor</p>
+    </div>
+    <div class="events">
+      <div class="event">
+        <h3><span lang="pl">Koktajl</span><span lang="es">Cóctel</span><span lang="en">Cocktail</span></h3>
+        <p><span lang="pl">Tapas, coś polskiego i coś do picia.</span><span lang="es">Tapas, algo polaco y algo de beber.</span><span lang="en">Tapas, something Polish and something to drink.</span></p>
+      </div>
+      <div class="event">
+        <h3><span lang="pl">Kolacja</span><span lang="es">Cena</span><span lang="en">Dinner</span></h3>
+        <p><span lang="pl">Długa, głośna i w co najmniej dwóch językach.</span><span lang="es">Larga, ruidosa y en dos idiomas como mínimo.</span><span lang="en">Long, loud and in at least two languages.</span></p>
+      </div>
+      <div class="event">
+        <h3><span lang="pl">Impreza</span><span lang="es">Fiesta</span><span lang="en">Party</span></h3>
+        <p><span lang="pl">Lokalna i polska muzyka oraz open bar.</span><span lang="es">Música local y polaca, con barra libre.</span><span lang="en">Local and Polish music, with an open bar.</span></p>
+      </div>
+      <!-- PLACEHOLDER: times for cocktail, dinner and party -->
+      <p class="when"><span lang="pl">Godziny: już wkrótce</span><span lang="es">Horarios: muy pronto</span><span lang="en">Times: coming soon</span></p>
     </div>
   </div>
 </section>
