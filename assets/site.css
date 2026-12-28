@@ -86,12 +86,12 @@ footer .flags-mini{ margin-top:1rem; display:flex; justify-content:center; }
   display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr);
   gap:1.2rem 3rem;
 }
-.info-row + .info-row{ margin-top:4.5rem; }
+.info-row + .info-row{ margin-top:4.5rem; scroll-margin-top:2.5rem; }
 .info h2{ font-size:clamp(1.6rem, 3vw, 2.1rem); font-weight:600; line-height:1.15; }
 .info h3{ font-size:1.2rem; font-weight:600; margin-bottom:.35rem; }
 .info p{ margin:0; max-width:60ch; font-size:1.05rem; line-height:1.6; }
 .info p + p{ margin-top:.8rem; }
-.info .item + .item, .info .item + .soon, .info p + .soon{ margin-top:1.8rem; }
+.info .item + .item, .info p + .item, .info .item + .soon, .info p + .soon{ margin-top:1.8rem; }
 .info a{ color:var(--sea-deeper); text-underline-offset:3px; }
 /* A detail that isn't settled yet */
 .info .soon{ padding:.9rem 1.1rem; background:var(--paper-shadow); border-radius:4px; }
