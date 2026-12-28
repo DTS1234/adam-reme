@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-pl="Dojazd i nocleg | Adam &amp; Reme" data-es="Cómo llegar y dónde dormir | Adam &amp; Reme" data-en="Travel &amp; stay | Adam &amp; Reme">Travel &amp; stay | Adam &amp; Reme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+<style>
+  .map-hero{
+    position:relative; overflow:hidden;
+    min-height:max(calc(100svh - 76px), 620px);
+    display:flex; align-items:center;
+    background:var(--water); color:var(--paper);
+  }
+  .map{
+    position:absolute; left:0; top:0;
+    width:min(60%, 115svh); height:100%;
+  }
+  .map .land{ fill:#e6c48d; }
+  .map .road{
+    fill:none; stroke-width:6; stroke-linejoin:round; stroke-linecap:round;
+    stroke-dasharray:1; animation:drive 2.2s ease-in-out both;
+  }
+  .map .from-alc{ stroke:var(--sea-deeper); }
+  .map .from-vlc{ stroke:#4f6526; }
+  .map .between{ stroke:var(--ink); }
+  @keyframes drive{ from{ stroke-dashoffset:1; } to{ stroke-dashoffset:0; } }
+  .map text{ font-family:'Space Grotesk', sans-serif; font-size:21px; font-weight:500; fill:var(--ink); }
+  .map .place-name{ font-size:38px; font-weight:700; }
+  .map .on-water{ fill:var(--paper); }
+  .map .town{ fill:var(--ink); }
+  .map .place-dot{ fill:var(--gold); stroke:var(--ink); stroke-width:4; }
+  .map-hero-text{
+    position:relative; z-index:2;
+    margin-left:min(60%, 115svh);
+    padding:3rem clamp(1.25rem, 4vw, 3rem) 4rem 1.5rem;
+  }
+  .map-hero h1{ font-size:clamp(2.4rem, 4.4vw, 4.2rem); font-weight:600; line-height:1.02; letter-spacing:-.02em; }
+  .map-hero p{ margin:1.4rem 0 0; max-width:34ch; font-size:clamp(1.1rem, 1.6vw, 1.25rem); line-height:1.5; }
+  .map-credit{
+    position:absolute; z-index:2; right:1rem; bottom:.8rem;
+    font-size:.75rem; color:inherit; opacity:.8;
+  }
+  @media (max-width:800px), (max-aspect-ratio:11/10){
+    .map-hero{ display:block; min-height:0; }
+    .map{ position:static; display:block; width:100%; height:auto; aspect-ratio:5/7; max-height:max(75svh, 87vw); }
+    .map-hero-text{ margin:0; padding:2rem 1.25rem 4rem; }
+  }
+  @media (max-width:640px){
+    .map text{ font-size:26px; }
+    .map .place-name{ font-size:44px; }
+  }
+  .airports{ width:100%; border-collapse:collapse; font-size:1.05rem; line-height:1.5; }
+  .airports th, .airports td{ text-align:left; vertical-align:top; padding:.8rem 1.2rem .8rem 0; border-bottom:1px solid rgba(43,38,32,.2); }
+  .airports thead th{ font-weight:600; padding-top:.3rem; }
+  .airports tbody th{ font-weight:400; }
+  .airports td{ white-space:nowrap; }
+  .airports th:last-child, .airports td:last-child{ padding-right:0; }
+  @media (prefers-reduced-motion: reduce){ .map .road{ animation:none; } }
+</style>
+</head>
+<body>
+
+<nav class="site-nav on-water">
+  <a class="home" href="countdown.html">Adam &amp; Reme</a>
+  <div class="page-links">
+    <a href="wedding-day.html"><span lang="pl">Dzień ślubu</span><span lang="es">El gran día</span><span lang="en">Wedding day</span></a>
+    <a href="travel.html" aria-current="page"><span lang="pl">Dojazd i nocleg</span><span lang="es">Cómo llegar y dónde dormir</span><span lang="en">Travel &amp; stay</span></a>
+  </div>
+  <div class="lang-switch">
+    <button type="button" data-lang-button lang="pl" aria-label="Polski" aria-pressed="false">PL</button>
+    <button type="button" data-lang-button lang="es" aria-label="Español" aria-pressed="false">ES</button>
+    <button type="button" data-lang-button lang="en" aria-label="English" aria-pressed="true">EN</button>
+  </div>
+</nav>
+
+<main>
+<header class="map-hero">
+  <!-- Roads and coast are drawn from real coordinates; roads simplified from OpenStreetMap routes -->
+  <svg class="map" viewBox="0 0 876 760" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <path class="land" d="M-20,-70 L670,-65 L635,10 L615,85 L623,145 L650,216 L662,260 L681,310 L705,345 L748,375 L783,387 L817,410 L814,425 L829,445 L818,460 L792,467 L769,492 L740,500 L724,510 L720,527 L693,543 L658,562 L627,582 L596,600 L582,633 L553,640 L537,675 L541,710 L498,735 L487,810 L-20,810 Z"/>
+    <path class="road from-alc" pathLength="1" d="M522,666 L516,657 L522,651 L537,621 L549,618 L560,620 L566,608 L580,593 L625,566 L638,555 L642,547 L665,543 L689,531 L698,517 L718,501 L732,493 L741,492 L740,479 L748,460 L750,446 L716,431 L715,427 L718,426 L715,420"/>
+    <path class="road from-alc" pathLength="1" d="M522,666 L516,657 L522,651 L537,621 L561,619 L566,608 L580,593 L625,566 L643,547 L665,543 L684,533 L689,531 L690,533 L687,533 L691,516 L686,502 L694,492 L692,485 L699,482 L696,468 L705,466 L700,463"/>
+    <path class="road between" pathLength="1" d="M700,463 L699,456 L718,448 L709,444 L714,445 L712,436 L716,433 L715,427 L718,426 L715,420"/>
+    <path class="road from-vlc" pathLength="1" d="M556,64 L575,75 L584,90 L595,94 L584,120 L574,125 L573,137 L583,159 L579,212 L614,236 L644,268 L654,297 L652,311 L662,329 L663,338 L676,348 L685,348 L693,359 L703,357 L737,381 L745,398 L729,414 L719,415 L715,420"/>
+    <circle class="town" cx="522" cy="666" r="7"/><text x="506" y="673" text-anchor="end">Alicante ALC</text>
+    <circle class="town" cx="555" cy="64" r="7"/><text x="539" y="71" text-anchor="end">Valencia VLC</text>
+    <circle class="town" cx="781" cy="389" r="5"/><text class="on-water" x="793" y="380">Dénia</text>
+    <circle class="place-dot" cx="715" cy="420" r="11"/><text class="place-name" x="690" y="424" text-anchor="end">Orba</text>
+    <circle class="place-dot" cx="700" cy="462" r="11"/><text class="place-name" x="675" y="482" text-anchor="end">Tàrbena</text>
+  </svg>
+  <div class="map-hero-text">
+    <h1><span lang="pl">Kierunek: Tarbena i Orba</span><span lang="es">Rumbo a Tàrbena y Orba</span><span lang="en">Next stop: Tàrbena and Orba</span></h1>
+    <p>
+      <span lang="pl">Ślub jest w Tarbenie, wesele w Orbie. Między nimi jest około 20 km górską drogą, czyli mniej więcej pół godziny jazdy.</span>
+      <span lang="es">La boda es en Tàrbena y la fiesta en Orba. Las separan unos 20 km de carretera de montaña, una media hora en coche.</span>
+      <span lang="en">The ceremony is in Tàrbena and the party is in Orba. They’re about 20 km apart on a mountain road, roughly half an hour by car.</span>
+    </p>
+    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=T%C3%A0rbena%2C+Alicante%2C+Spain" style="color:inherit;text-underline-offset:4px"><span lang="pl">Tarbena w Mapach Google</span><span lang="es">Tàrbena en Google Maps</span><span lang="en">Tàrbena in Google Maps</span></a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Orba%2C+Alicante%2C+Spain" style="color:inherit;text-underline-offset:4px"><span lang="pl">Orba w Mapach Google</span><span lang="es">Orba en Google Maps</span><span lang="en">Orba in Google Maps</span></a></p>
+  </div>
+  <a class="map-credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
+</header>
+
+<div class="info">
+  <section class="info-row">
+    <h2><span lang="pl">Lot</span><span lang="es">En avión</span><span lang="en">Flying in</span></h2>
+    <div>
+      <table class="airports">
+        <thead><tr><th scope="col"><span lang="pl">Lotnisko</span><span lang="es">Aeropuerto</span><span lang="en">Airport</span></th><th scope="col"><span lang="pl">Do Tarbeny</span><span lang="es">A Tàrbena</span><span lang="en">To Tàrbena</span></th><th scope="col"><span lang="pl">Do Orby</span><span lang="es">A Orba</span><span lang="en">To Orba</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Alicante (ALC)</th><td>80 km<br>1 h 10 min</td><td>100 km<br>1 h 15 min</td></tr>
+          <tr><th scope="row"><span lang="pl">Walencja</span><span lang="es">Valencia</span><span lang="en">Valencia</span> (VLC)</th><td>135 km<br>1 h 45 min</td><td>110 km<br>1 h 20 min</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:.8rem"><span lang="pl">Przybliżone odległości i czasy jazdy samochodem.</span><span lang="es">Distancias y tiempos en coche aproximados.</span><span lang="en">Approximate distances and driving times.</span></p>
+      <div class="item" style="margin-top:1.8rem">
+        <p>
+          <span lang="pl">Ryanair i Wizz Air latają bezpośrednio do Alicante z kilku polskich miast, m.in. z Warszawy, Gdańska i Katowic. Rozkład na lato 2027 może się zmienić, więc przed rezerwacją sprawdź go na stronie linii.</span>
+          <span lang="es">Ryanair y Wizz Air vuelan directo a Alicante desde varias ciudades polacas, como Varsovia, Gdansk y Katowice. Los horarios del verano de 2027 pueden cambiar: consúltalos con la aerolínea antes de reservar.</span>
+          <span lang="en">Ryanair and Wizz Air fly direct to Alicante from several Polish cities, including Warsaw, Gdańsk and Katowice. Summer 2027 schedules may change, so check with the airline before you book.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="info-row">
+    <h2><span lang="pl">Z lotniska na miejsce</span><span lang="es">Desde el aeropuerto</span><span lang="en">From the airport</span></h2>
+    <div>
+      <div class="item">
+        <h3><span lang="pl">Wynajęty samochód</span><span lang="es">Coche de alquiler</span><span lang="en">Rental car</span></h3>
+        <p>
+          <span lang="pl">Najwygodniejsza opcja, bo ślub i wesele są w dwóch różnych miejscowościach. W lipcu auta szybko się rozchodzą, więc zarezerwuj wcześniej.</span>
+          <span lang="es">La opción más cómoda, porque la boda y la fiesta son en pueblos distintos. En julio hay mucha demanda, así que reserva pronto.</span>
+          <span lang="en">The easiest option, because the ceremony and the party are in two different towns. July is busy, so book early.</span>
+        </p>
+      </div>
+      <div class="item">
+        <h3><span lang="pl">Transfer</span><span lang="es">Traslado privado</span><span lang="en">Private transfer</span></h3>
+        <p>
+          <span lang="pl">Kilka firm wozi z obu lotnisk prosto do Orby. Opłaca się, gdy jedziecie w grupie.</span>
+          <span lang="es">Varias empresas hacen el trayecto desde ambos aeropuertos hasta Orba. Compensa si venís en grupo.</span>
+          <span lang="en">Several companies drive from both airports straight to Orba. Good value if you’re travelling as a group.</span>
+        </p>
+      </div>
+      <div class="item">
+        <h3><span lang="pl">Autobus</span><span lang="es">Autobús</span><span lang="en">Bus</span></h3>
+        <p>
+          <span lang="pl">Z Dénii do Orby jeździ autobus <a href="https://www.autocarescarrio.es/">Autocares Carrió</a>: kilka kursów dziennie, około 55 minut. Kursuje od poniedziałku do soboty, więc nie licz na niego w niedzielę po weselu.</span>
+          <span lang="es">Desde Dénia hay autobús a Orba con <a href="https://www.autocarescarrio.es/">Autocares Carrió</a>: varios al día, unos 55 minutos. Circula de lunes a sábado, así que no cuentes con él el domingo después de la boda.</span>
+          <span lang="en"><a href="https://www.autocarescarrio.es/">Autocares Carrió</a> runs a bus from Dénia to Orba: a few a day, about 55 minutes. It runs Monday to Saturday, so don’t count on it the Sunday after the wedding.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="info-row">
+    <h2><span lang="pl">Gdzie spać</span><span lang="es">Dónde dormir</span><span lang="en">Where to stay</span></h2>
+    <div>
+      <div class="item">
+        <h3><span lang="pl">Tarbena</span><span lang="es">Tàrbena</span><span lang="en">Tàrbena</span></h3>
+        <p>
+          <span lang="pl">Tu odbędzie się ślub. Mała, spokojna miejscowość wysoko w górach, około pół godziny od wesela.</span>
+          <span lang="es">Aquí será la boda. Un pueblo pequeño y tranquilo en plena montaña, a una media hora de la fiesta.</span>
+          <span lang="en">This is where the ceremony takes place. A small, quiet mountain village, about half an hour from the party.</span>
+        </p>
+      </div>
+      <div class="item">
+        <h3>Orba</h3>
+        <p>
+          <span lang="pl">Tu odbędzie się wesele, więc po imprezie masz najbliżej do łóżka. To małe miasteczko i miejsc jest niewiele.</span>
+          <span lang="es">Aquí será la fiesta, así que tendrás la cama cerca. Es un pueblo pequeño con pocas plazas.</span>
+          <span lang="en">This is where the party takes place, so you’ll be close to bed. It’s a small town with few places to stay.</span>
+        </p>
+      </div>
+      <div class="item">
+        <h3>Dénia</h3>
+        <p>
+          <span lang="pl">Około 25 minut samochodem od Orby i 50 minut od Tarbeny. Plaże, port i największy wybór hoteli.</span>
+          <span lang="es">A unos 25 minutos en coche de Orba y 50 de Tàrbena. Playas, puerto y la mayor oferta de hoteles.</span>
+          <span lang="en">About 25 minutes by car from Orba and 50 from Tàrbena. Beaches, a harbour and the widest choice of hotels.</span>
+        </p>
+      </div>
+      <!-- PLACEHOLDER: recommended hotels, with links and any group rates -->
+      <p class="soon"><span lang="pl">Skontaktowaliśmy się z lokalnymi hotelami i wkrótce podamy nasze rekomendacje.</span><span lang="es">Hemos contactado con hoteles de la zona y pronto os daremos nuestras recomendaciones.</span><span lang="en">We’ve contacted local hotels and will share our recommendations soon.</span></p>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="names">Adam &amp; Reme</div>
+  <div class="sub mono">TÀRBENA · ORBA · 24.07.2027</div>
+</footer>
+
+</body>
+</html>

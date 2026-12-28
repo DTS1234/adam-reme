@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-pl="Dzień ślubu | Adam &amp; Reme" data-es="El gran día | Adam &amp; Reme" data-en="Wedding day | Adam &amp; Reme">Wedding day | Adam &amp; Reme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+<style>
+  /* The day as one landscape: each moment is a ridge, darker as the sun goes down. */
+  .day-hero{
+    position:relative; overflow:hidden;
+    min-height:78svh;
+    display:flex; align-items:center;
+    padding:8.5rem clamp(1.25rem, 4vw, 3rem) 11rem;
+    background:#f6d998;
+  }
+  .day-hero-inner, .moment-inner{ position:relative; z-index:2; width:100%; max-width:944px; margin:0 auto; }
+  .day-hero h1{ font-size:clamp(2.7rem, 8vw, 5.6rem); font-weight:600; line-height:1; letter-spacing:-.02em; }
+  .day-hero p{ margin:1.4rem 0 0; max-width:36ch; font-size:clamp(1.1rem, 2vw, 1.3rem); line-height:1.5; }
+  .sun{
+    position:absolute; z-index:1;
+    right:12%; bottom:-40px;
+    width:clamp(150px, 24vw, 300px); aspect-ratio:1;
+    border-radius:50%;
+    background:var(--sea);
+  }
+  .moment{
+    position:relative; z-index:2;
+    padding:2.6rem clamp(1.25rem, 4vw, 3rem) calc(3rem + 110px);
+    background:var(--sky); color:var(--text);
+  }
+  .moment:last-of-type{ padding-bottom:5rem; }
+  .moment .ridge{
+    position:absolute; left:0; bottom:calc(100% - 1px);
+    width:100%; height:110px; display:block;
+    fill:var(--sky);
+  }
+  .moment-inner{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:.8rem 3rem; align-items:baseline; }
+  .moment h2{ font-size:clamp(2rem, 5vw, 3.4rem); font-weight:600; line-height:1.05; letter-spacing:-.01em; }
+  .moment p{ margin:0; font-size:1.15rem; line-height:1.55; max-width:40ch; }
+  .moment .when{ font-weight:600; margin-top:.5rem; }
+  .ceremony{ --sky:#e9b06e; --text:var(--ink); }
+  .cocktail{ --sky:#cb845c; --text:var(--ink); }
+  .dinner{ --sky:#8a4633; --text:var(--paper); }
+  .party{ --sky:#472a2b; --text:var(--paper); }
+  @media (max-width:720px){
+    .day-hero{ min-height:72svh; align-items:flex-start; padding-top:9rem; }
+    .moment-inner{ grid-template-columns:minmax(0,1fr); }
+    .moment{ padding-bottom:calc(2.4rem + 70px); }
+    .moment .ridge{ height:70px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav on-light">
+  <a class="home" href="countdown.html">Adam &amp; Reme</a>
+  <div class="page-links">
+    <a href="wedding-day.html" aria-current="page"><span lang="pl">Dzień ślubu</span><span lang="es">El gran día</span><span lang="en">Wedding day</span></a>
+    <a href="travel.html"><span lang="pl">Dojazd i nocleg</span><span lang="es">Cómo llegar y dónde dormir</span><span lang="en">Travel &amp; stay</span></a>
+  </div>
+  <div class="lang-switch">
+    <button type="button" data-lang-button lang="pl" aria-label="Polski" aria-pressed="false">PL</button>
+    <button type="button" data-lang-button lang="es" aria-label="Español" aria-pressed="false">ES</button>
+    <button type="button" data-lang-button lang="en" aria-label="English" aria-pressed="true">EN</button>
+  </div>
+</nav>
+
+<main>
+<header class="day-hero">
+  <div class="day-hero-inner">
+    <h1><span lang="pl">Sobota,<br>24 lipca 2027</span><span lang="es">Sábado,<br>24 de julio de 2027</span><span lang="en">Saturday,<br>24 July 2027</span></h1>
+    <p>
+      <span lang="pl">Ślub bierzemy w Tarbenie, a wesele robimy w Orbie. To dwa miasteczka w górach, około pół godziny jazdy od siebie.</span>
+      <span lang="es">Nos casamos en Tàrbena y lo celebramos en Orba, dos pueblos de montaña a una media hora en coche.</span>
+      <span lang="en">We’re getting married in Tàrbena and celebrating in Orba, two mountain towns about half an hour apart by car.</span>
+    </p>
+  </div>
+  <div class="sun"></div>
+</header>
+
+<section class="moment ceremony">
+  <svg class="ridge" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,120 L0,70 L90,58 L170,78 L290,30 L380,62 L470,40 L600,84 L720,52 L830,74 L960,22 L1050,56 L1130,44 L1200,66 L1200,120 Z"/></svg>
+  <div class="moment-inner">
+    <h2><span lang="pl">Ceremonia</span><span lang="es">Ceremonia</span><span lang="en">Ceremony</span></h2>
+    <div>
+      <p>
+        <span lang="pl">Tarbena to miasteczko Reme i to tam odbędzie się ceremonia.</span>
+        <span lang="es">Tàrbena es el pueblo de Reme y allí será la ceremonia.</span>
+        <span lang="en">Tàrbena is Reme’s home town, and the ceremony will take place there.</span>
+      </p>
+      <!-- PLACEHOLDER: time and exact venue. Example: 17:00, venue name, street, town -->
+      <p class="when"><span lang="pl">Tarbena. Godzina i dokładne miejsce: już wkrótce</span><span lang="es">Tàrbena. Hora y lugar exacto: muy pronto</span><span lang="en">Tàrbena. Time and exact place: coming soon</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="moment cocktail">
+  <svg class="ridge" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,120 L0,40 L110,66 L210,36 L330,80 L450,54 L560,72 L690,18 L780,50 L880,38 L1010,82 L1120,60 L1200,76 L1200,120 Z"/></svg>
+  <div class="moment-inner">
+    <h2><span lang="pl">Koktajl</span><span lang="es">Cóctel</span><span lang="en">Cocktail</span></h2>
+    <div>
+      <p>
+        <span lang="pl">Tapas, coś polskiego i coś do picia.</span>
+        <span lang="es">Tapas, algo polaco y algo de beber.</span>
+        <span lang="en">Tapas, something Polish and something to drink.</span>
+      </p>
+      <!-- PLACEHOLDER: time and exact venue. Example: 17:00, venue name, street, town -->
+      <p class="when"><span lang="pl">Orba. Godzina i dokładne miejsce: już wkrótce</span><span lang="es">Orba. Hora y lugar exacto: muy pronto</span><span lang="en">Orba. Time and exact place: coming soon</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="moment dinner">
+  <svg class="ridge" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,120 L0,82 L120,48 L220,70 L360,24 L450,58 L590,44 L700,78 L850,50 L950,68 L1080,28 L1200,54 L1200,120 Z"/></svg>
+  <div class="moment-inner">
+    <h2><span lang="pl">Kolacja</span><span lang="es">Cena</span><span lang="en">Dinner</span></h2>
+    <div>
+      <p>
+        <span lang="pl">Długa, głośna i w co najmniej dwóch językach.</span>
+        <span lang="es">Larga, ruidosa y en dos idiomas como mínimo.</span>
+        <span lang="en">Long, loud and in at least two languages.</span>
+      </p>
+      <!-- PLACEHOLDER: time and exact venue. Example: 17:00, venue name, street, town -->
+      <p class="when"><span lang="pl">Orba. Godzina i dokładne miejsce: już wkrótce</span><span lang="es">Orba. Hora y lugar exacto: muy pronto</span><span lang="en">Orba. Time and exact place: coming soon</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="moment party">
+  <svg class="ridge" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,120 L0,56 L140,80 L260,46 L380,66 L520,30 L640,64 L760,46 L900,84 L1020,40 L1110,62 L1200,34 L1200,120 Z"/></svg>
+  <div class="moment-inner">
+    <h2><span lang="pl">Impreza</span><span lang="es">Fiesta</span><span lang="en">Party</span></h2>
+    <div>
+      <p>
+        <span lang="pl">Lokalna i polska muzyka do rana, z open barem.</span>
+        <span lang="es">Música local y polaca hasta el amanecer, con barra libre.</span>
+        <span lang="en">Local and Polish music until morning, with an open bar.</span>
+      </p>
+      <!-- PLACEHOLDER: time and exact venue. Example: 17:00, venue name, street, town -->
+      <p class="when"><span lang="pl">Orba. Godzina i dokładne miejsce: już wkrótce</span><span lang="es">Orba. Hora y lugar exacto: muy pronto</span><span lang="en">Orba. Time and exact place: coming soon</span></p>
+    </div>
+  </div>
+</section>
+
+<div class="info">
+  <section class="info-row">
+    <h2><span lang="pl">Jak się ubrać</span><span lang="es">Qué ponerse</span><span lang="en">What to wear</span></h2>
+    <div>
+      <p>
+        <span lang="pl">Pod koniec lipca jest tu gorąco, a wieczory są ciepłe. Postaw na lekkie tkaniny i zabierz krem z filtrem.</span>
+        <span lang="es">A finales de julio aquí hace calor y las noches son cálidas. Elige telas ligeras y trae crema solar.</span>
+        <span lang="en">Late July here is hot, and the evenings stay warm. Choose light fabrics and bring sunscreen.</span>
+      </p>
+      <!-- PLACEHOLDER: dress code -->
+      <p class="soon"><span lang="pl">Dress code podamy wkrótce.</span><span lang="es">Pronto os contamos el código de vestimenta.</span><span lang="en">We’ll share the dress code soon.</span></p>
+    </div>
+  </section>
+  <section class="info-row">
+    <h2><span lang="pl">Jak dojechać</span><span lang="es">Cómo llegar</span><span lang="en">Getting there</span></h2>
+    <div>
+      <p>
+        <span lang="pl">Najbliższe lotniska to Alicante i Walencja. <a href="travel.html">Sprawdź dojazd i noclegi</a>.</span>
+        <span lang="es">Los aeropuertos más cercanos son Alicante y Valencia. <a href="travel.html">Mira cómo llegar y dónde dormir</a>.</span>
+        <span lang="en">The nearest airports are Alicante and Valencia. <a href="travel.html">See travel and places to stay</a>.</span>
+      </p>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="names">Adam &amp; Reme</div>
+  <div class="sub mono">TÀRBENA · ORBA · 24.07.2027</div>
+</footer>
+
+</body>
+</html>
