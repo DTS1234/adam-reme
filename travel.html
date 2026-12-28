@@ -27,18 +27,19 @@
   }
   .map .from-alc{ stroke:var(--sea-deeper); }
   .map .from-vlc{ stroke:#4f6526; }
+  .map .between{ stroke:var(--ink); }
   @keyframes drive{ from{ stroke-dashoffset:1; } to{ stroke-dashoffset:0; } }
   .map text{ font-family:'Space Grotesk', sans-serif; font-size:21px; font-weight:500; fill:var(--ink); }
-  .map .orba-name{ font-size:38px; font-weight:700; }
+  .map .place-name{ font-size:38px; font-weight:700; }
   .map .on-water{ fill:var(--paper); }
   .map .town{ fill:var(--ink); }
-  .map .orba-dot{ fill:var(--gold); stroke:var(--ink); stroke-width:4; }
+  .map .place-dot{ fill:var(--gold); stroke:var(--ink); stroke-width:4; }
   .map-hero-text{
     position:relative; z-index:2;
     margin-left:min(60%, 115svh);
     padding:3rem clamp(1.25rem, 4vw, 3rem) 4rem 1.5rem;
   }
-  .map-hero h1{ font-size:clamp(2.6rem, 5.4vw, 4.8rem); font-weight:600; line-height:1.02; letter-spacing:-.02em; }
+  .map-hero h1{ font-size:clamp(2.4rem, 4.4vw, 4.2rem); font-weight:600; line-height:1.02; letter-spacing:-.02em; }
   .map-hero p{ margin:1.4rem 0 0; max-width:34ch; font-size:clamp(1.1rem, 1.6vw, 1.25rem); line-height:1.5; }
   .map-credit{
     position:absolute; z-index:2; right:1rem; bottom:.8rem;
@@ -51,12 +52,14 @@
   }
   @media (max-width:640px){
     .map text{ font-size:26px; }
-    .map .orba-name{ font-size:44px; }
+    .map .place-name{ font-size:44px; }
   }
   .airports{ width:100%; border-collapse:collapse; font-size:1.05rem; line-height:1.5; }
   .airports th, .airports td{ text-align:left; vertical-align:top; padding:.8rem 1.2rem .8rem 0; border-bottom:1px solid rgba(43,38,32,.2); }
   .airports thead th{ font-weight:600; padding-top:.3rem; }
   .airports tbody th{ font-weight:400; }
+  .airports td{ white-space:nowrap; }
+  .airports th:last-child, .airports td:last-child{ padding-right:0; }
   @media (prefers-reduced-motion: reduce){ .map .road{ animation:none; } }
 </style>
 </head>
@@ -81,20 +84,23 @@
   <svg class="map" viewBox="0 0 876 760" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
     <path class="land" d="M-20,-70 L670,-65 L635,10 L615,85 L623,145 L650,216 L662,260 L681,310 L705,345 L748,375 L783,387 L817,410 L814,425 L829,445 L818,460 L792,467 L769,492 L740,500 L724,510 L720,527 L693,543 L658,562 L627,582 L596,600 L582,633 L553,640 L537,675 L541,710 L498,735 L487,810 L-20,810 Z"/>
     <path class="road from-alc" pathLength="1" d="M522,666 L516,657 L522,651 L537,621 L549,618 L560,620 L566,608 L580,593 L625,566 L638,555 L642,547 L665,543 L689,531 L698,517 L718,501 L732,493 L741,492 L740,479 L748,460 L750,446 L716,431 L715,427 L718,426 L715,420"/>
+    <path class="road from-alc" pathLength="1" d="M522,666 L516,657 L522,651 L537,621 L561,619 L566,608 L580,593 L625,566 L643,547 L665,543 L684,533 L689,531 L690,533 L687,533 L691,516 L686,502 L694,492 L692,485 L699,482 L696,468 L705,466 L700,463"/>
+    <path class="road between" pathLength="1" d="M700,463 L699,456 L718,448 L709,444 L714,445 L712,436 L716,433 L715,427 L718,426 L715,420"/>
     <path class="road from-vlc" pathLength="1" d="M556,64 L575,75 L584,90 L595,94 L584,120 L574,125 L573,137 L583,159 L579,212 L614,236 L644,268 L654,297 L652,311 L662,329 L663,338 L676,348 L685,348 L693,359 L703,357 L737,381 L745,398 L729,414 L719,415 L715,420"/>
     <circle class="town" cx="522" cy="666" r="7"/><text x="506" y="673" text-anchor="end">Alicante ALC</text>
     <circle class="town" cx="555" cy="64" r="7"/><text x="539" y="71" text-anchor="end">Valencia VLC</text>
     <circle class="town" cx="781" cy="389" r="5"/><text class="on-water" x="793" y="380">Dénia</text>
-    <circle class="orba-dot" cx="715" cy="420" r="11"/><text class="orba-name" x="690" y="432" text-anchor="end">Orba</text>
+    <circle class="place-dot" cx="715" cy="420" r="11"/><text class="place-name" x="690" y="424" text-anchor="end">Orba</text>
+    <circle class="place-dot" cx="700" cy="462" r="11"/><text class="place-name" x="675" y="482" text-anchor="end">Tàrbena</text>
   </svg>
   <div class="map-hero-text">
-    <h1><span lang="pl">Wszystkie drogi prowadzą do Orby</span><span lang="es">Todos los caminos llevan a Orba</span><span lang="en">All roads lead to Orba</span></h1>
+    <h1><span lang="pl">Wszystkie drogi prowadzą do Tarbeny i Orby</span><span lang="es">Todos los caminos llevan a Tàrbena y Orba</span><span lang="en">All roads lead to Tàrbena and Orba</span></h1>
     <p>
-      <span lang="pl">Orba leży mniej więcej w połowie drogi między lotniskami w Alicante i Walencji, około 25 minut od plaż w Dénii.</span>
-      <span lang="es">Orba está más o menos a medio camino entre los aeropuertos de Alicante y Valencia, a unos 25 minutos de las playas de Dénia.</span>
-      <span lang="en">Orba is roughly halfway between Alicante and Valencia airports, about 25 minutes from the beaches in Dénia.</span>
+      <span lang="pl">Ślub jest w Tarbenie, wesele w Orbie. Między nimi jest około 20 km górską drogą, czyli mniej więcej pół godziny jazdy.</span>
+      <span lang="es">La boda es en Tàrbena y la fiesta en Orba. Las separan unos 20 km de carretera de montaña, una media hora en coche.</span>
+      <span lang="en">The ceremony is in Tàrbena and the party is in Orba. They’re about 20 km apart on a mountain road, roughly half an hour by car.</span>
     </p>
-    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Orba%2C+Alicante%2C+Spain" style="color:inherit;text-underline-offset:4px"><span lang="pl">Otwórz Orbę w Mapach Google</span><span lang="es">Abrir Orba en Google Maps</span><span lang="en">Open Orba in Google Maps</span></a></p>
+    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=T%C3%A0rbena%2C+Alicante%2C+Spain" style="color:inherit;text-underline-offset:4px"><span lang="pl">Tarbena w Mapach Google</span><span lang="es">Tàrbena en Google Maps</span><span lang="en">Tàrbena in Google Maps</span></a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Orba%2C+Alicante%2C+Spain" style="color:inherit;text-underline-offset:4px"><span lang="pl">Orba w Mapach Google</span><span lang="es">Orba en Google Maps</span><span lang="en">Orba in Google Maps</span></a></p>
   </div>
   <a class="map-credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
 </header>
@@ -104,12 +110,13 @@
     <h2><span lang="pl">Lot</span><span lang="es">En avión</span><span lang="en">Flying in</span></h2>
     <div>
       <table class="airports">
-        <thead><tr><th scope="col"><span lang="pl">Lotnisko</span><span lang="es">Aeropuerto</span><span lang="en">Airport</span></th><th scope="col"><span lang="pl">Odległość</span><span lang="es">Distancia</span><span lang="en">Distance</span></th><th scope="col"><span lang="pl">Samochodem</span><span lang="es">En coche</span><span lang="en">By car</span></th></tr></thead>
+        <thead><tr><th scope="col"><span lang="pl">Lotnisko</span><span lang="es">Aeropuerto</span><span lang="en">Airport</span></th><th scope="col"><span lang="pl">Do Tarbeny</span><span lang="es">A Tàrbena</span><span lang="en">To Tàrbena</span></th><th scope="col"><span lang="pl">Do Orby</span><span lang="es">A Orba</span><span lang="en">To Orba</span></th></tr></thead>
         <tbody>
-          <tr><th scope="row">Alicante (ALC)</th><td><span lang="pl">ok. 100 km</span><span lang="es">unos 100 km</span><span lang="en">about 100 km</span></td><td><span lang="pl">ok. 1 h 15 min</span><span lang="es">1 h 15 min aprox.</span><span lang="en">about 1 h 15 min</span></td></tr>
-          <tr><th scope="row"><span lang="pl">Walencja</span><span lang="es">Valencia</span><span lang="en">Valencia</span> (VLC)</th><td><span lang="pl">ok. 110 km</span><span lang="es">unos 110 km</span><span lang="en">about 110 km</span></td><td><span lang="pl">ok. 1 h 20 min</span><span lang="es">1 h 20 min aprox.</span><span lang="en">about 1 h 20 min</span></td></tr>
+          <tr><th scope="row">Alicante (ALC)</th><td>80 km<br>1 h 10 min</td><td>100 km<br>1 h 15 min</td></tr>
+          <tr><th scope="row"><span lang="pl">Walencja</span><span lang="es">Valencia</span><span lang="en">Valencia</span> (VLC)</th><td>135 km<br>1 h 45 min</td><td>110 km<br>1 h 20 min</td></tr>
         </tbody>
       </table>
+      <p style="margin-top:.8rem"><span lang="pl">Przybliżone odległości i czasy jazdy samochodem.</span><span lang="es">Distancias y tiempos en coche aproximados.</span><span lang="en">Approximate distances and driving times.</span></p>
       <div class="item" style="margin-top:1.8rem">
         <p>
           <span lang="pl">Ryanair i Wizz Air latają bezpośrednio do Alicante z kilku polskich miast, m.in. z Warszawy, Gdańska i Katowic. Rozkład na lato 2027 może się zmienić, więc przed rezerwacją sprawdź go na stronie linii.</span>
@@ -120,14 +127,14 @@
     </div>
   </section>
   <section class="info-row">
-    <h2><span lang="pl">Z lotniska do Orby</span><span lang="es">Del aeropuerto a Orba</span><span lang="en">From the airport to Orba</span></h2>
+    <h2><span lang="pl">Z lotniska na miejsce</span><span lang="es">Desde el aeropuerto</span><span lang="en">From the airport</span></h2>
     <div>
       <div class="item">
         <h3><span lang="pl">Wynajęty samochód</span><span lang="es">Coche de alquiler</span><span lang="en">Rental car</span></h3>
         <p>
-          <span lang="pl">Najwygodniejsza opcja, zwłaszcza jeśli śpisz poza Orbą albo chcesz zobaczyć okolicę. W lipcu auta szybko się rozchodzą, więc zarezerwuj wcześniej.</span>
-          <span lang="es">La opción más cómoda, sobre todo si duermes fuera de Orba o quieres ver la zona. En julio hay mucha demanda, así que reserva pronto.</span>
-          <span lang="en">The easiest option, especially if you’re staying outside Orba or want to see the area. July is busy, so book early.</span>
+          <span lang="pl">Najwygodniejsza opcja, bo ślub i wesele są w dwóch różnych miejscowościach. W lipcu auta szybko się rozchodzą, więc zarezerwuj wcześniej.</span>
+          <span lang="es">La opción más cómoda, porque la boda y la fiesta son en pueblos distintos. En julio hay mucha demanda, así que reserva pronto.</span>
+          <span lang="en">The easiest option, because the ceremony and the party are in two different towns. July is busy, so book early.</span>
         </p>
       </div>
       <div class="item">
@@ -152,68 +159,31 @@
     <h2><span lang="pl">Gdzie spać</span><span lang="es">Dónde dormir</span><span lang="en">Where to stay</span></h2>
     <div>
       <div class="item">
+        <h3><span lang="pl">Tarbena</span><span lang="es">Tàrbena</span><span lang="en">Tàrbena</span></h3>
+        <p>
+          <span lang="pl">Tu odbędzie się ślub. Mała, spokojna miejscowość wysoko w górach, około pół godziny od wesela.</span>
+          <span lang="es">Aquí será la boda. Un pueblo pequeño y tranquilo en plena montaña, a una media hora de la fiesta.</span>
+          <span lang="en">This is where the ceremony takes place. A small, quiet mountain village, about half an hour from the party.</span>
+        </p>
+      </div>
+      <div class="item">
         <h3>Orba</h3>
         <p>
-          <span lang="pl">Najbliżej wesela. To małe miasteczko i miejsc jest niewiele, więc rezerwuj wcześnie.</span>
-          <span lang="es">Lo más cerca de la fiesta. Es un pueblo pequeño con pocas plazas, así que reserva pronto.</span>
-          <span lang="en">Closest to the party. It’s a small town with few places to stay, so book early.</span>
+          <span lang="pl">Tu odbędzie się wesele, więc po imprezie masz najbliżej do łóżka. To małe miasteczko i miejsc jest niewiele.</span>
+          <span lang="es">Aquí será la fiesta, así que tendrás la cama cerca. Es un pueblo pequeño con pocas plazas.</span>
+          <span lang="en">This is where the party takes place, so you’ll be close to bed. It’s a small town with few places to stay.</span>
         </p>
       </div>
       <div class="item">
         <h3>Dénia</h3>
         <p>
-          <span lang="pl">Około 25 minut samochodem. Plaże, port i największy wybór hoteli.</span>
-          <span lang="es">A unos 25 minutos en coche. Playas, puerto y la mayor oferta de hoteles.</span>
-          <span lang="en">About 25 minutes by car. Beaches, a harbour and the widest choice of hotels.</span>
-        </p>
-      </div>
-      <div class="item">
-        <h3>La Vall de Laguar</h3>
-        <p>
-          <span lang="pl">Około 10 minut w górę od Orby. Spokojne górskie wioski, jeśli wolisz ciszę niż plażę.</span>
-          <span lang="es">A unos 10 minutos subiendo desde Orba. Pueblos de montaña, si prefieres la calma a la playa.</span>
-          <span lang="en">About 10 minutes uphill from Orba. Quiet mountain villages, if you’d rather have calm than a beach.</span>
+          <span lang="pl">Około 25 minut samochodem od Orby i 50 minut od Tarbeny. Plaże, port i największy wybór hoteli.</span>
+          <span lang="es">A unos 25 minutos en coche de Orba y 50 de Tàrbena. Playas, puerto y la mayor oferta de hoteles.</span>
+          <span lang="en">About 25 minutes by car from Orba and 50 from Tàrbena. Beaches, a harbour and the widest choice of hotels.</span>
         </p>
       </div>
       <!-- PLACEHOLDER: recommended hotels, with links and any group rates -->
-      <p class="soon"><span lang="pl">Listę polecanych hoteli dodamy wkrótce.</span><span lang="es">Pronto añadiremos los hoteles que recomendamos.</span><span lang="en">We’ll add the hotels we recommend soon.</span></p>
-    </div>
-  </section>
-  <section class="info-row">
-    <h2><span lang="pl">Co zobaczyć w okolicy</span><span lang="es">Qué ver por la zona</span><span lang="en">While you’re here</span></h2>
-    <div>
-      <div class="item">
-        <h3><span lang="pl">Źródła i ceramika w Orbie</span><span lang="es">Fuentes y alfarería en Orba</span><span lang="en">Springs and pottery in Orba</span></h3>
-        <p>
-          <span lang="pl">Zajrzyj do dawnych pralni przy źródłach Font de Dalt i Font de Baix. Orba od dawna słynie też z garncarstwa.</span>
-          <span lang="es">Pasa por los antiguos lavaderos de la Font de Dalt y la Font de Baix. Orba también tiene una larga tradición alfarera.</span>
-          <span lang="en">See the old wash houses at Font de Dalt and Font de Baix. Orba also has a long pottery tradition.</span>
-        </p>
-      </div>
-      <div class="item">
-        <h3><span lang="pl">Szlaki w Vall de Laguar</span><span lang="es">Rutas por la Vall de Laguar</span><span lang="en">Hiking in La Vall de Laguar</span></h3>
-        <p>
-          <span lang="pl">Górskie szlaki tuż nad Orbą. W lipcu wyrusz wcześnie rano i weź dużo wody.</span>
-          <span lang="es">Senderos de montaña justo encima de Orba. En julio, sal temprano y lleva mucha agua.</span>
-          <span lang="en">Mountain trails right above Orba. In July, start early and carry plenty of water.</span>
-        </p>
-      </div>
-      <div class="item">
-        <h3>Cova de les Calaveres</h3>
-        <p>
-          <span lang="pl">Jaskinia w sąsiednim Benidoleig. Dobra ucieczka przed upałem.</span>
-          <span lang="es">Una cueva en Benidoleig, el pueblo de al lado. Buen plan para escapar del calor.</span>
-          <span lang="en">A cave in neighbouring Benidoleig. A good way to escape the heat.</span>
-        </p>
-      </div>
-      <div class="item">
-        <h3><span lang="pl">Plaże i zamek w Dénii</span><span lang="es">Playas y castillo de Dénia</span><span lang="en">Dénia’s beaches and castle</span></h3>
-        <p>
-          <span lang="pl">Rano plaża, wieczorem zamek nad miastem i kolacja w porcie.</span>
-          <span lang="es">Playa por la mañana; por la tarde, el castillo y una cena en el puerto.</span>
-          <span lang="en">Beach in the morning, then the castle above town and dinner by the harbour.</span>
-        </p>
-      </div>
+      <p class="soon"><span lang="pl">Skontaktowaliśmy się z lokalnymi hotelami i wkrótce podamy nasze rekomendacje.</span><span lang="es">Hemos contactado con hoteles de la zona y pronto os daremos nuestras recomendaciones.</span><span lang="en">We’ve contacted local hotels and will share our recommendations soon.</span></p>
     </div>
   </section>
 </div>
