@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Adam &amp; Reme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+<style>
+  [hidden]{ display:none !important; }
+  .lock{
+    min-height:100svh;
+    display:flex; align-items:center; justify-content:center;
+    padding:9rem 1.25rem 4rem;
+    background:#c47c57; color:var(--ink);
+  }
+  .lock form{ width:100%; max-width:22rem; }
+  .lock h1{ font-size:clamp(2.2rem, 7vw, 3.2rem); font-weight:600; line-height:1.05; color:var(--paper); margin-bottom:1.6rem; }
+  .lock label{ display:block; font-weight:600; margin-bottom:.5rem; }
+  .lock input, .lock .open{ width:100%; min-height:52px; font:inherit; font-size:1.1rem; border:0; border-radius:4px; }
+  .lock input{ padding:0 1rem; background:var(--paper); color:var(--ink); }
+  .lock input:focus-visible{ outline:3px solid var(--ink); outline-offset:2px; }
+  .lock .open{ margin-top:.8rem; background:var(--ink); color:var(--paper); font-weight:600; cursor:pointer; }
+  .lock .open:disabled{ opacity:.7; cursor:default; }
+  .lock .problem{ margin:1rem 0 0; font-weight:600; line-height:1.4; }
+
+  .gallery{ padding:8.5rem 1.5rem 6rem; text-align:center; }
+  .gallery-inner{ max-width:1040px; margin:0 auto; }
+  .gallery h1{ font-size:clamp(1.8rem,4vw,2.6rem); font-weight:500; }
+  .gallery h1:focus{ outline:none; }
+  .gallery p.lede{ max-width:480px; margin:.8rem auto 3.2rem; opacity:.7; line-height:1.6; }
+  .masonry{ column-count:4; column-gap:14px; }
+  @media (max-width:1040px){ .masonry{ column-count:3; } }
+  @media (max-width:720px){ .masonry{ column-count:2; } }
+  @media (max-width:440px){ .masonry{ column-count:1; } }
+  .masonry .cell{ break-inside:avoid; margin:0 0 14px; }
+  .masonry img{
+    width:100%; height:auto; display:block;
+    background:#fff; padding:6px; border-radius:3px;
+    box-shadow:0 6px 16px rgba(43,38,32,.14), 0 2px 4px rgba(43,38,32,.08);
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a class="home" href="../countdown.html">Adam &amp; Reme</a>
+  <div class="page-links">
+    <a href="../wedding-day.html"><span lang="pl">Dzień ślubu</span><span lang="es">El gran día</span><span lang="en">Wedding day</span></a>
+    <a href="../travel.html"><span lang="pl">Dojazd i nocleg</span><span lang="es">Cómo llegar y dónde dormir</span><span lang="en">Travel &amp; stay</span></a>
+  </div>
+  <div class="lang-switch">
+    <button type="button" data-lang-button lang="pl" aria-label="Polski" aria-pressed="false">PL</button>
+    <button type="button" data-lang-button lang="es" aria-label="Español" aria-pressed="false">ES</button>
+    <button type="button" data-lang-button lang="en" aria-label="English" aria-pressed="true">EN</button>
+  </div>
+</nav>
+
+<main>
+<section class="lock" id="lock">
+  <form id="form">
+    <h1><span lang="pl">Tylko dla nas</span><span lang="es">Solo para nosotros</span><span lang="en">Just for us</span></h1>
+    <label for="password"><span lang="pl">Hasło</span><span lang="es">Contraseña</span><span lang="en">Password</span></label>
+    <input id="password" type="password" autocomplete="current-password" required autofocus>
+    <button class="open" type="submit">
+      <span id="idle"><span lang="pl">Otwórz</span><span lang="es">Abrir</span><span lang="en">Open</span></span>
+      <span id="busy" hidden><span lang="pl">Otwieram…</span><span lang="es">Abriendo…</span><span lang="en">Opening…</span></span>
+    </button>
+    <div role="alert">
+      <p class="problem" id="wrong" hidden><span lang="pl">To nie to hasło. Spróbuj jeszcze raz.</span><span lang="es">Esa no es la contraseña. Prueba otra vez.</span><span lang="en">That’s not the password. Try again.</span></p>
+      <p class="problem" id="offline" hidden><span lang="pl">Nie udało się wczytać zdjęć. Sprawdź połączenie i spróbuj ponownie.</span><span lang="es">No se han podido cargar las fotos. Revisa la conexión y prueba otra vez.</span><span lang="en">The photos didn’t load. Check your connection and try again.</span></p>
+    </div>
+  </form>
+</section>
+
+<section class="gallery" id="gallery" hidden>
+  <div class="gallery-inner">
+    <h1 id="galleryTitle" tabindex="-1"><span lang="pl">Nasze momentitos</span><span lang="es">Nuestros momentitos</span><span lang="en">Our momentitos</span></h1>
+    <p class="lede">Tu y yo, yo y tu ...</p>
+    <div class="masonry" id="grid"></div>
+  </div>
+</section>
+</main>
+
+<script>
+// The photos are stored encrypted; the password typed here is the key and is
+// checked only by whether it decrypts the list. Built by scripts/publish-gallery.mjs.
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var bytes = function(b64){ return Uint8Array.from(atob(b64), function(c){ return c.charCodeAt(0); }); };
+  var WRONG = {};
+
+  function decrypt(key, buf){
+    return crypto.subtle.decrypt({ name:'AES-GCM', iv:buf.subarray(0, 12) }, key, buf.subarray(12));
+  }
+  async function load(url){
+    var res = await fetch(url);
+    if (!res.ok) throw new Error(url + ' ' + res.status);
+    return res;
+  }
+  async function unlock(password){
+    var album = await (await load('album.json')).json();
+    var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+    var key = await crypto.subtle.deriveKey(
+      { name:'PBKDF2', hash:'SHA-256', salt:bytes(album.salt), iterations:album.iterations },
+      base, { name:'AES-GCM', length:256 }, false, ['decrypt']);
+    var list;
+    try { list = await decrypt(key, bytes(album.list)); } catch (e) { throw WRONG; }
+    return { key:key, photos:JSON.parse(new TextDecoder().decode(list)) };
+  }
+
+  function show(album){
+    // decrypt each photo only as it comes near the screen
+    var seen = new IntersectionObserver(function(entries){
+      entries.forEach(async function(entry){
+        if (!entry.isIntersecting) return;
+        var img = entry.target;
+        seen.unobserve(img);
+        try {
+          var data = new Uint8Array(await (await load(img.dataset.file)).arrayBuffer());
+          img.src = URL.createObjectURL(new Blob([await decrypt(album.key, data)], { type:'image/webp' }));
+        } catch (e) { console.error(e); }
+      });
+    }, { rootMargin:'800px' });
+    album.photos.forEach(function(p){
+      var cell = document.createElement('div'); cell.className = 'cell';
+      var img = document.createElement('img');
+      img.alt = 'Adam & Reme'; img.width = p.w; img.height = p.h; img.dataset.file = p.file;
+      img.style.aspectRatio = p.w + ' / ' + p.h;
+      cell.appendChild(img); $('grid').appendChild(cell);
+      seen.observe(img);
+    });
+    $('lock').hidden = true;
+    $('gallery').hidden = false;
+    document.querySelector('.site-nav').classList.add('on-light');
+    $('galleryTitle').focus();
+  }
+
+  function busy(on){
+    $('idle').hidden = on; $('busy').hidden = !on;
+    document.querySelector('.open').disabled = on;
+  }
+  $('form').addEventListener('submit', async function(e){
+    e.preventDefault();
+    $('wrong').hidden = $('offline').hidden = true;
+    busy(true);
+    try {
+      show(await unlock($('password').value.trim()));
+    } catch (err) {
+      busy(false);
+      $(err === WRONG ? 'wrong' : 'offline').hidden = false;
+      if (err !== WRONG) console.error(err);
+      $('password').select();
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

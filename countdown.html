@@ -282,10 +282,6 @@
   }
 
   /* ---------- GALLERY ---------- */
-  .gallery{ position:relative; overflow:hidden; background:var(--paper); padding:5.5rem 1.5rem 6rem; }
-  .gallery-inner{ position:relative; z-index:2; max-width:1040px; margin:0 auto; text-align:center; }
-  .gallery h2{ font-size:clamp(1.8rem,4vw,2.6rem); font-weight:500; }
-  .gallery p.lede{ max-width:480px; margin:.8rem auto 3.2rem; opacity:.7; line-height:1.6; }
 
   .grid{
     display:grid;
@@ -329,19 +325,6 @@
     opacity:.55;
   }
 
-  /* ---------- GALLERY MASONRY ---------- */
-  .masonry{ column-count:4; column-gap:14px; }
-  @media (max-width:1040px){ .masonry{ column-count:3; } }
-  @media (max-width:720px){ .masonry{ column-count:2; } }
-  @media (max-width:440px){ .masonry{ column-count:1; } }
-  .masonry .cell{ break-inside:avoid; margin:0 0 14px; }
-  .masonry img{
-    width:100%; height:auto; display:block;
-    background:#fff; padding:6px; border-radius:3px;
-    box-shadow:0 6px 16px rgba(43,38,32,.14), 0 2px 4px rgba(43,38,32,.08);
-    transition:transform .25s ease;
-  }
-  .masonry img:hover{ transform:scale(1.02); }
   .ph-circle.has-photo{ background:none; }
 
   /* room for the two-line menu on phones */
@@ -473,17 +456,9 @@
     </svg>
   </div>
 
-  <p class="scroll-cue mono">Tenía que suceder. ↓</p>
+  <p class="scroll-cue mono">Tenía que suceder.</p>
 </section>
 
-
-<section class="gallery">
-  <div class="gallery-inner">
-    <h2><span lang="pl">Nasze momentitos</span><span lang="es">Nuestros momentitos</span><span lang="en">Our momentitos</span></h2>
-    <p class="lede">Tu y yo, yo y tu ...</p>
-    <div class="masonry" id="galleryGrid"></div>
-  </div>
-</section>
 
 <footer>
   <div class="names">Adam &amp; Reme</div>
@@ -503,13 +478,13 @@
 </footer>
 
 <!-- PHOTOS:START -->
-<script>window.__PHOTOS__ = {"hero":["photos/web/pequenos/adam.webp","photos/web/pequenos/reme.webp"],"kids":{"adam":"photos/web/pequenos/adam.webp","reme":"photos/web/pequenos/reme.webp"},"gallery":[{"src":"photos/web/2021-12-28_14-21-51_980.webp","w":738,"h":1600},{"src":"photos/web/2022-02-20_01-23-12_670.webp","w":1200,"h":1600},{"src":"photos/web/2022-05-15_04-03-50_440.webp","w":1200,"h":1600},{"src":"photos/web/2022-05-18_04-29-55_520.webp","w":1200,"h":1600},{"src":"photos/web/2022-05-27_06-35-17_760.webp","w":1200,"h":1600},{"src":"photos/web/2022-07-12_05-26-25_910.webp","w":1200,"h":1600},{"src":"photos/web/2022-09-07_22-37-18_069.webp","w":1200,"h":1600},{"src":"photos/web/2022-10-23_01-31-20_420.webp","w":1200,"h":1600},{"src":"photos/web/2022-12-05_16-58-48_930.webp","w":1200,"h":1600},{"src":"photos/web/2023-01-08_02-42-12_150.webp","w":1200,"h":1600},{"src":"photos/web/2023-02-25_19-51-55_687.webp","w":1200,"h":1600},{"src":"photos/web/2023-05-10_21-01-41_559.webp","w":1200,"h":1600},{"src":"photos/web/2023-06-10_21-05-27_017.webp","w":1600,"h":1200},{"src":"photos/web/2023-06-21_14-53-54_837.webp","w":1600,"h":1200},{"src":"photos/web/2023-07-17_01-04-06_011.webp","w":1200,"h":1600},{"src":"photos/web/2024-09-18_19-55-57_711.webp","w":1200,"h":1600},{"src":"photos/web/2024-11-30_20-31-16_597.webp","w":1600,"h":1200},{"src":"photos/web/2025-02-18_14-49-11_000.webp","w":1600,"h":1081},{"src":"photos/web/2025-02-18_14-49-14_000.webp","w":1600,"h":1081},{"src":"photos/web/2025-04-17_15-16-35_712.webp","w":1200,"h":1600},{"src":"photos/web/2025-04-29_20-53-42_069.webp","w":1200,"h":1600},{"src":"photos/web/2025-05-02_16-41-58_259.webp","w":1600,"h":1200},{"src":"photos/web/2025-05-17_14-59-59_242.webp","w":1200,"h":1600},{"src":"photos/web/2025-05-31_14-05-01_150.webp","w":1200,"h":1600},{"src":"photos/web/2025-08-05_02-33-13_688.webp","w":1200,"h":1600},{"src":"photos/web/2025-09-07_16-31-26_368.webp","w":1200,"h":1600},{"src":"photos/web/2025-09-14_00-04-29_467.webp","w":1600,"h":1200},{"src":"photos/web/2025-10-15_22-43-30_371.webp","w":1600,"h":1200},{"src":"photos/web/2025-10-27_18-40-20_851.webp","w":1600,"h":1200},{"src":"photos/web/2025-10-29_20-57-47_717.webp","w":1200,"h":1600},{"src":"photos/web/2025-10-29_23-58-30_302.webp","w":1600,"h":1200},{"src":"photos/web/2025-11-06_21-28-39_464.webp","w":1600,"h":1200},{"src":"photos/web/2026-01-25_18-35-29_360.webp","w":1600,"h":1200},{"src":"photos/web/2026-02-06_21-05-07_023.webp","w":1600,"h":1200},{"src":"photos/web/2026-03-22_12-39-38_307.webp","w":1600,"h":1200},{"src":"photos/web/2026-03-24_20-20-18_570.webp","w":1600,"h":1200},{"src":"photos/web/2026-04-19_20-38-28_206.webp","w":1200,"h":1600},{"src":"photos/web/2026-05-06_11-16-15_798.webp","w":1600,"h":1200},{"src":"photos/web/2026-05-15_17-41-53_843.webp","w":1600,"h":1200},{"src":"photos/web/fiesta.webp","w":929,"h":1239},{"src":"photos/web/IMG_2588.webp","w":1200,"h":1600},{"src":"photos/web/IMG_2935.webp","w":1200,"h":1600},{"src":"photos/web/IMG_3551.webp","w":1200,"h":1600},{"src":"photos/web/IMG_3632.webp","w":1200,"h":1600},{"src":"photos/web/IMG_5066(1).webp","w":1200,"h":1600},{"src":"photos/web/IMG_5242.webp","w":1200,"h":1600},{"src":"photos/web/IMG_5534.webp","w":1200,"h":1600},{"src":"photos/web/IMG_6953.webp","w":1600,"h":1200}]};</script>
+<script>window.__PHOTOS__ = {"hero":["photos/web/pequenos/adam.webp","photos/web/pequenos/reme.webp"],"kids":{"adam":"photos/web/pequenos/adam.webp","reme":"photos/web/pequenos/reme.webp"},"floaters":["photos/web/floaters/0471d02b81458640.webp","photos/web/floaters/06138c428c5d295a.webp","photos/web/floaters/07cf91e89815c3d2.webp","photos/web/floaters/0ea4c1ee14d8f3ca.webp","photos/web/floaters/1c67475a6d2f967f.webp","photos/web/floaters/1cc12f9e22c76a1d.webp","photos/web/floaters/2057b03c7fe7828a.webp","photos/web/floaters/2d8857d8ad13effd.webp","photos/web/floaters/3ca2fd464d62fa9a.webp","photos/web/floaters/4b7d93db919ac7cc.webp","photos/web/floaters/57f00940c01b0ebd.webp","photos/web/floaters/5a96020962362998.webp","photos/web/floaters/5afb79990a7bf61a.webp","photos/web/floaters/5b3069fcb79706f1.webp","photos/web/floaters/65515f6c3aae0871.webp","photos/web/floaters/6a33a5bec81e6a55.webp","photos/web/floaters/77905e4c9a8231e2.webp","photos/web/floaters/7a74c59ea7a8ec2b.webp","photos/web/floaters/7c97a2cc54ed9790.webp","photos/web/floaters/7d957c40ffd23784.webp","photos/web/floaters/87adbd28df543c8a.webp","photos/web/floaters/8eb42a63683bfbec.webp","photos/web/floaters/945d098955bcc2bc.webp","photos/web/floaters/a1e26b7e0ff38cbb.webp","photos/web/floaters/a47a46a49feede6d.webp","photos/web/floaters/aabe1540d40e6ff4.webp","photos/web/floaters/adce52b25cdf2565.webp","photos/web/floaters/ae31dd76fe5f7e1d.webp","photos/web/floaters/b0ddb1ca3be8c445.webp","photos/web/floaters/b30edb2b2823a658.webp","photos/web/floaters/b847b15df995221f.webp","photos/web/floaters/bff47e45d8927135.webp","photos/web/floaters/c088bf6501717a0e.webp","photos/web/floaters/c2a2b9bb949c809c.webp","photos/web/floaters/cc08b79ac055e977.webp","photos/web/floaters/d1fa6eb1fdfc6e02.webp","photos/web/floaters/d3af3fbbfda6453a.webp","photos/web/floaters/d49d7d7bb72d481a.webp","photos/web/floaters/da30dac67ba05ea1.webp","photos/web/floaters/db5c6649b9bcaa57.webp","photos/web/floaters/e1143790d01fdc51.webp","photos/web/floaters/e84d1789c7e48a30.webp","photos/web/floaters/ea1ccd3c2f08d643.webp","photos/web/floaters/f314077a4f142cef.webp","photos/web/floaters/f39bf4881a95570d.webp","photos/web/floaters/f729151c7c1f5e9b.webp","photos/web/floaters/fbcae208b7037a12.webp","photos/web/floaters/fd81898b7e4e1f5d.webp"]};</script>
 <!-- PHOTOS:END -->
 <script>
 (function(){
-  var P = window.__PHOTOS__ || { hero:[], kids:{}, gallery:[] };
-  // Floater pool = the whole library (gallery + childhood), shuffled.
-  var pool = (P.gallery || []).map(function(p){ return p.src; }).concat(P.hero || []);
+  var P = window.__PHOTOS__ || { hero:[], kids:{}, floaters:[] };
+  // Floater pool = tiny squares of the whole library + childhood photos, shuffled.
+  var pool = (P.floaters || []).concat(P.hero || []);
   for (var i = pool.length - 1; i > 0; i--) {
     var j = Math.floor(Math.random() * (i + 1));
     var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
@@ -531,18 +506,6 @@
     var wrap = document.querySelector('.ph-circle[data-kid="' + who + '"]');
     if (wrap && P.kids[who]) { wrap.querySelector('img').src = P.kids[who]; wrap.classList.add('has-photo'); }
   });
-  var grid = document.getElementById('galleryGrid');
-  if (grid && P.gallery) {
-    var frag = document.createDocumentFragment();
-    P.gallery.forEach(function(p){
-      var cell = document.createElement('div'); cell.className = 'cell';
-      var img = document.createElement('img');
-      img.src = p.src; img.loading = 'lazy'; img.decoding = 'async'; img.alt = 'Adam & Reme';
-      if (p.w && p.h) { img.width = p.w; img.height = p.h; }
-      cell.appendChild(img); frag.appendChild(cell);
-    });
-    grid.appendChild(frag);
-  }
 })();
 </script>
 
