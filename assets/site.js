@@ -8,13 +8,21 @@
   function saved(){
     try { return known(localStorage.getItem('lang')); } catch (e) { return null; }
   }
-  function fromBrowser(){
+  // First visit: guess from the phone's languages, then from the country its clock is set to.
+  // Phones in English (or another language) in Poland or Spain get Polish or Spanish.
+  // Uses no location permission and no outside service.
+  var SPEAKS = { pl:'pl', es:'es', ca:'es', gl:'es', eu:'es' }; // Catalan/Valencian, Galician, Basque read Spanish
+  var ZONES = {
+    'Europe/Warsaw':'pl', 'Poland':'pl',
+    'Europe/Madrid':'es', 'Atlantic/Canary':'es', 'Africa/Ceuta':'es'
+  };
+  function guess(){
     var prefs = navigator.languages || [navigator.language || ''];
     for (var i = 0; i < prefs.length; i++) {
-      var l = known(prefs[i].slice(0, 2).toLowerCase());
+      var l = SPEAKS[prefs[i].split('-')[0].toLowerCase()];
       if (l) return l;
     }
-    return null;
+    try { return ZONES[Intl.DateTimeFormat().resolvedOptions().timeZone] || 'en'; } catch (e) { return 'en'; }
   }
   // ?lang=pl in a link wins, so an invitation can point straight at one language.
   var fromLink = known(new URLSearchParams(location.search).get('lang'));
@@ -32,8 +40,8 @@
     try { localStorage.setItem('lang', lang); } catch (e) { /* private mode: lasts for this page only */ }
   }
 
-  var current = fromLink || saved() || fromBrowser() || 'en';
-  if (fromLink) remember(fromLink);
+  var current = fromLink || saved() || guess();
+  remember(current); // so the guess doesn't change when a guest travels to Spain
   apply(current);
 
   document.addEventListener('DOMContentLoaded', function(){
