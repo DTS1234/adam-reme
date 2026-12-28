@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,32 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
 <style>
-  :root{
-    --ink:#2b2620;
-    --paper:#fffdf7;
-    --paper-shadow:#eee2c2;
-    --sea:#ff8a3d;
-    --sea-deep:#e8631f;
-    --sea-deeper:#a83e17;
-    --clay:#1793a6;
-    --olive:#96ab4e;
-    --olive-deep:#6f8a3a;
-    --gold:#ffc857;
-    --line: rgba(255,253,247,0.32);
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:'Space Grotesk', sans-serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3{ font-family:'Space Grotesk', sans-serif; margin:0; }
-  .mono{ font-family:'Space Mono', monospace; letter-spacing:.08em; }
-
   /* ---------- HERO ---------- */
   .hero{
     position:relative;
@@ -367,27 +344,29 @@
   .masonry img:hover{ transform:scale(1.02); }
   .ph-circle.has-photo{ background:none; }
 
-  /* ---------- FOOTER ---------- */
-  footer{
-    background:var(--sea-deeper);
-    color:var(--paper);
-    text-align:center;
-    padding:3.4rem 1.5rem;
-  }
-  footer .names{ font-family:'Space Grotesk', sans-serif; font-style:italic; font-size:1.4rem; margin-bottom:.5rem; }
-  footer .sub{ font-size:.75rem; opacity:.6; letter-spacing:.05em; }
-  footer .flags-mini{ margin-top:1rem; display:flex; justify-content:center; }
+  /* room for the two-line menu on phones */
+  @media (max-width:720px){ .hero{ padding-top:8.5rem; } }
 
   @media (prefers-reduced-motion: reduce){
     .front-panel{ transition:none !important; }
     .flying-page{ animation:none !important; display:none; }
-    html{ scroll-behavior:auto; }
   }
-
-  a:focus-visible, button:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
 </style>
 </head>
 <body>
+
+<nav class="site-nav">
+  <a class="home" href="countdown.html" aria-current="page">Adam &amp; Reme</a>
+  <div class="page-links">
+    <a href="wedding-day.html"><span lang="pl">Dzień ślubu</span><span lang="es">El gran día</span><span lang="en">Wedding day</span></a>
+    <a href="travel.html"><span lang="pl">Dojazd i nocleg</span><span lang="es">Cómo llegar y dónde dormir</span><span lang="en">Travel &amp; stay</span></a>
+  </div>
+  <div class="lang-switch">
+    <button type="button" data-lang-button lang="pl" aria-label="Polski" aria-pressed="false">PL</button>
+    <button type="button" data-lang-button lang="es" aria-label="Español" aria-pressed="false">ES</button>
+    <button type="button" data-lang-button lang="en" aria-label="English" aria-pressed="true">EN</button>
+  </div>
+</nav>
 
 <section class="hero">
   <div class="stars"></div>
@@ -430,7 +409,7 @@
       </g>
     </svg>
   </div>
-  <p class="flag-caption mono">Polska ⨯ España, final union</p>
+  <p class="flag-caption mono">Polska ⨯ España, <span lang="pl">wielki finał</span><span lang="es">unión final</span><span lang="en">final union</span></p>
 
   <h1>Adam <span class="amp">&amp;</span> Reme</h1>
 
@@ -446,7 +425,7 @@
     </div>
   </div>
 
-  <p class="subline">Road to Orba 2027</p>
+  <p class="subline"><span lang="pl">Droga do Orby 2027</span><span lang="es">Camino a Orba 2027</span><span lang="en">Road to Orba 2027</span></p>
 
   <div class="calendar-row" id="calendar-row">
     <div class="flip-unit">
@@ -455,7 +434,7 @@
         <div class="panel back-panel"><span class="num">000</span></div>
         <div class="panel front-panel"><span class="num">000</span></div>
       </div>
-      <div class="unit-label mono">Days</div>
+      <div class="unit-label mono"><span lang="pl">Dni</span><span lang="es">Días</span><span lang="en">Days</span></div>
     </div>
     <div class="flip-unit">
       <div class="flip-card" data-unit="hours">
@@ -463,7 +442,7 @@
         <div class="panel back-panel"><span class="num">00</span></div>
         <div class="panel front-panel"><span class="num">00</span></div>
       </div>
-      <div class="unit-label mono">Hours</div>
+      <div class="unit-label mono"><span lang="pl">Godz.</span><span lang="es">Horas</span><span lang="en">Hours</span></div>
     </div>
     <div class="flip-unit">
       <div class="flip-card" data-unit="minutes">
@@ -500,7 +479,7 @@
 
 <section class="gallery">
   <div class="gallery-inner">
-    <h2>Our momentitos</h2>
+    <h2><span lang="pl">Nasze momentitos</span><span lang="es">Nuestros momentitos</span><span lang="en">Our momentitos</span></h2>
     <p class="lede">Tu y yo, yo y tu ...</p>
     <div class="masonry" id="galleryGrid"></div>
   </div>
